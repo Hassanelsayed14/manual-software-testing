@@ -18,7 +18,7 @@ I combine QA discipline with a security mindset. You can see my security work on
 
 | Project | Domain | What I did | Deliverable | Status |
 |---|---|---|---|---|
-| Gazara | Grocery store web app | Analyzed 35 functional requirements, wrote test scenarios and test cases | 99 test scenarios and 98 test cases across 6 modules | ✅ Completed |
+| Gazara | Grocery store web app | Analyzed 35 functional requirements, wrote test scenarios and test cases | 98 test scenarios and 98 test cases across 6 modules | ✅ Completed |
 
 Gazara is based on a requirements document only. There is no live application, so this project has test cases but no bug reports and no test execution.
 
