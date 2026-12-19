@@ -15,7 +15,9 @@ Board → List → Card → Checklist, then update, delete, archive, and check t
 
 ## How the requests are chained
 
-Each request saves the ID it receives in a collection variable (`boardid`, `listid`, `Cardid`, `checklist`) and the next requests use it. A test execution schedule (request order and dependencies) was planned in Excel before building the collection.
+Each request saves the ID it receives in a collection variable (`boardid`, `listid`, `Cardid`, `checklist`) and the next requests use it.
+
+The request order and dependencies were planned in Excel before building the collection: [Trello_API_test_plan.xlsx](Trello_API_test_plan.xlsx).
 
 ## What the tests check
 
