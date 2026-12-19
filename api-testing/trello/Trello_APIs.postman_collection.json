@@ -1,0 +1,1684 @@
+{
+  "info": {
+    "name": "Trello APIs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Postman collection for the Trello REST API: boards, lists, cards and checklists (create, get, update, delete, archive) chained with collection variables. Set the variables trello_apis (https://api.trello.com), key and token in your own environment."
+  },
+  "item": [
+    {
+      "name": "Create Board",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "var jsonData = pm.response.json();",
+              "pm.collectionVariables.set(\"boardid\", jsonData.id);",
+              "",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Correct Board Name\", function () {",
+              "    pm.expect(jsonData.name).to.eql(\"hassan\");",
+              "});",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "apikey",
+          "apikey": [
+            {
+              "key": "key",
+              "value": "{{key}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{trello_apis}}/1/boards/?name=hassan&key={{key}}&token={{token}}",
+          "host": [
+            "{{trello_apis}}"
+          ],
+          "path": [
+            "1",
+            "boards",
+            ""
+          ],
+          "query": [
+            {
+              "key": "name",
+              "value": "hassan"
+            },
+            {
+              "key": "key",
+              "value": "{{key}}"
+            },
+            {
+              "key": "token",
+              "value": "{{token}}"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Board",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response contains required fields\", function() {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.all.keys(",
+              "        'id',",
+              "        'name',",
+              "        'desc',",
+              "        'descData',",
+              "        'closed',",
+              "        'url',",
+              "        'idOrganization',",
+              "        'idEnterprise',",
+              "        'pinned',",
+              "        'shortUrl',",
+              "        'prefs',",
+              "        'labelNames'",
+              "    );",
+              "});",
+              "",
+              "pm.test(\"Fields 'name', 'desc', and 'url' are present\", function() {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData.name).to.exist;",
+              "    pm.expect(jsonData.desc).to.exist;",
+              "    pm.expect(jsonData.url).to.exist;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{token}}"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{trello_apis}}/1/boards/{{boardid}}?key={{key}}&token={{token}}",
+          "host": [
+            "{{trello_apis}}"
+          ],
+          "path": [
+            "1",
+            "boards",
+            "{{boardid}}"
+          ],
+          "query": [
+            {
+              "key": "key",
+              "value": "{{key}}"
+            },
+            {
+              "key": "token",
+              "value": "{{token}}"
+            }
+          ]
+        },
+        "description": "Generated from cURL: curl --request GET \\\n  --url 'https://api.trello.com/1/boards/{id}' \\\n  --header 'Authorization: Bearer <access_token>' \\\n  --header 'Accept: application/json'"
+      },
+      "response": []
+    },
+    {
+      "name": "Create List",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "var jsonData = pm. response.json();",
+              "pm.collectionVariables.set(\"listid\", jsonData.id);",
+              "",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Fields 'name', 'id', and 'idBoard' are present\", function() {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData.name).to.exist;",
+              "    pm.expect(jsonData.id).to.exist;",
+              "    pm.expect(jsonData.idBoard).to.exist;",
+              "    pm.expect(jsonData.idBoard).to.exist;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{trello_apis}}/1/lists?name=NewList&idBoard={{boardid}}&key={{key}}&token={{token}}&pos=4",
+          "host": [
+            "{{trello_apis}}"
+          ],
+          "path": [
+            "1",
+            "lists"
+          ],
+          "query": [
+            {
+              "key": "name",
+              "value": "NewList"
+            },
+            {
+              "key": "idBoard",
+              "value": "{{boardid}}"
+            },
+            {
+              "key": "key",
+              "value": "{{key}}"
+            },
+            {
+              "key": "token",
+              "value": "{{token}}"
+            },
+            {
+              "key": "pos",
+              "value": "4"
+            }
+          ]
+        },
+        "description": "Generated from cURL: curl --request POST \\\n  --url 'https://api.trello.com/1/lists?name={name}&idBoard=5abbe4b7ddc1b351ef961414' \\\n  --header 'Authorization: Bearer <access_token>'"
+      },
+      "response": []
+    },
+    {
+      "name": "Get a List",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response time is less than 1100ms\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(1100);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{trello_apis}}/1/lists/{{listid}}?key={{key}}&token={{token}}",
+          "host": [
+            "{{trello_apis}}"
+          ],
+          "path": [
+            "1",
+            "lists",
+            "{{listid}}"
+          ],
+          "query": [
+            {
+              "key": "key",
+              "value": "{{key}}"
+            },
+            {
+              "key": "token",
+              "value": "{{token}}"
+            }
+          ]
+        },
+        "description": "Generated from cURL: curl --request GET \\\n  --url 'https://api.trello.com/1/lists/{id}' \\\n  --header 'Authorization: Bearer <access_token>'"
+      },
+      "response": []
+    },
+    {
+      "name": "Create Card",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "var jsonData = pm. response.json();",
+              "pm.collectionVariables.set(\"Cardid\", jsonData.id);",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "var responseJSON = pm.response.json();",
+              "",
+              "pm.test(\"Due date matches request\", function () {",
+              "    var requestedDue = pm.request.url.query.get(\"due\");",
+              "    pm.expect(responseJSON.due).to.eql(requestedDue);",
+              "});",
+              "",
+              "pm.test(\"Start date is not null\", function () {",
+              "    pm.expect(responseJSON.start).to.not.be.null;",
+              "});",
+              "",
+              "pm.test(\"Due Complete is not null\", function () {",
+              "    pm.expect(responseJSON.dueComplete).to.not.be.null;",
+              "});",
+              "",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{token}}"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{trello_apis}}/1/cards?idList={{listid}}&key={{key}}&token={{token}}&name=My First Card&desc=Hello&pos=top&start=2026-12-20T00:00:00.001Z&due=2026-12-18T00:00:00.001Z&dueComplete=true",
+          "host": [
+            "{{trello_apis}}"
+          ],
+          "path": [
+            "1",
+            "cards"
+          ],
+          "query": [
+            {
+              "key": "idList",
+              "value": "{{listid}}"
+            },
+            {
+              "key": "key",
+              "value": "{{key}}"
+            },
+            {
+              "key": "token",
+              "value": "{{token}}"
+            },
+            {
+              "key": "name",
+              "value": "My First Card"
+            },
+            {
+              "key": "desc",
+              "value": "Hello"
+            },
+            {
+              "key": "pos",
+              "value": "top"
+            },
+            {
+              "key": "start",
+              "value": "2026-12-20T00:00:00.001Z"
+            },
+            {
+              "key": "due",
+              "value": "2026-12-18T00:00:00.001Z"
+            },
+            {
+              "key": "dueComplete",
+              "value": "true"
+            }
+          ]
+        },
+        "description": "Generated from cURL: curl --request POST \\\n  --url 'https://api.trello.com/1/cards?idList=5abbe4b7ddc1b351ef961414' \\\n  --header 'Authorization: Bearer <access_token>' \\\n  --header 'Accept: application/json'"
+      },
+      "response": []
+    },
+    {
+      "name": "Get Card",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "var jsonData = pm.response.json();",
+              "",
+              "// Test 1: Status code is 200",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "// Test 2: Card ID is correct",
+              "pm.test(\"Card ID is correct\", function () {",
+              "    pm.expect(jsonData.id).to.eql(",
+              "        pm.collectionVariables.get(\"Cardid\")",
+              "    );",
+              "});",
+              "",
+              "// Test 3: Due complete is true",
+              "pm.test(\"Due complete is true\", function () {",
+              "    pm.expect(jsonData.dueComplete).to.be.true;",
+              "});",
+              "",
+              "// Test 4: Due is not null",
+              "pm.test(\"Due is not null\", function () {",
+              "    pm.expect(jsonData.due).to.not.be.null;",
+              "});",
+              "",
+              "// Test 5: Start is not null",
+              "pm.test(\"Start is not null\", function () {",
+              "    pm.expect(jsonData.start).to.not.be.null;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{token}}"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{trello_apis}}/1/cards/{{Cardid}}?key={{key}}&token={{token}}",
+          "host": [
+            "{{trello_apis}}"
+          ],
+          "path": [
+            "1",
+            "cards",
+            "{{Cardid}}"
+          ],
+          "query": [
+            {
+              "key": "key",
+              "value": "{{key}}"
+            },
+            {
+              "key": "token",
+              "value": "{{token}}"
+            }
+          ]
+        },
+        "description": "Generated from cURL: curl --request GET \\\n  --url 'https://api.trello.com/1/cards/{id}' \\\n  --header 'Authorization: Bearer <access_token>' \\\n  --header 'Accept: application/json'"
+      },
+      "response": []
+    },
+    {
+      "name": "Create Checklist",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "var jsonData = pm.response.json();",
+              "",
+              "pm.collectionVariables.set(\"checklist\", jsonData.id);",
+              "",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{trello_apis}}/1/checklists?idCard={{Cardid}}&key={{key}}&token={{token}}&name=My First Checklistt &pos=top",
+          "host": [
+            "{{trello_apis}}"
+          ],
+          "path": [
+            "1",
+            "checklists"
+          ],
+          "query": [
+            {
+              "key": "idCard",
+              "value": "{{Cardid}}"
+            },
+            {
+              "key": "key",
+              "value": "{{key}}"
+            },
+            {
+              "key": "token",
+              "value": "{{token}}"
+            },
+            {
+              "key": "name",
+              "value": "My First Checklistt "
+            },
+            {
+              "key": "pos",
+              "value": "top"
+            }
+          ]
+        },
+        "description": "Generated from cURL: curl --request POST \\\n  --url 'https://api.trello.com/1/checklists?idCard=5abbe4b7ddc1b351ef961414' \\\n  --header 'Authorization: Bearer <access_token>'"
+      },
+      "response": []
+    },
+    {
+      "name": "Get Checklist",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "var jsonData = pm.response.json();",
+              "",
+              "// Check status code",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "// Check Board ID matches Collection Variable",
+              "pm.test(\"The idBoard value matches the boardID collection variable\", function () {",
+              "    pm.expect(jsonData.idBoard).to.equal(pm.collectionVariables.get(\"boardid\"));",
+              "});",
+              "",
+              "// Check Card ID matches Collection Variable",
+              "pm.test(\"The idCard value matches the cardID collection variable\", function () {",
+              "    pm.expect(jsonData.idCard).to.equal(pm.collectionVariables.get(\"Cardid\"));",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{trello_apis}}/1/checklists/{{checklist}}?key={{key}}&token={{token}}",
+          "host": [
+            "{{trello_apis}}"
+          ],
+          "path": [
+            "1",
+            "checklists",
+            "{{checklist}}"
+          ],
+          "query": [
+            {
+              "key": "key",
+              "value": "{{key}}"
+            },
+            {
+              "key": "token",
+              "value": "{{token}}"
+            }
+          ]
+        },
+        "description": "Generated from cURL: curl --request GET \\\n  --url 'https://api.trello.com/1/checklists/{id}' \\\n  --header 'Authorization: Bearer <access_token>'"
+      },
+      "response": []
+    },
+    {
+      "name": "Update Board",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{trello_apis}}/1/boards/{{boardid}}?key={{key}}&token={{token}}&name=Hassan Elsayed&desc=I want to become a quality assurance engineer in the future and go to Germany.",
+          "host": [
+            "{{trello_apis}}"
+          ],
+          "path": [
+            "1",
+            "boards",
+            "{{boardid}}"
+          ],
+          "query": [
+            {
+              "key": "key",
+              "value": "{{key}}"
+            },
+            {
+              "key": "token",
+              "value": "{{token}}"
+            },
+            {
+              "key": "name",
+              "value": "Hassan Elsayed"
+            },
+            {
+              "key": "desc",
+              "value": "I want to become a quality assurance engineer in the future and go to Germany."
+            }
+          ]
+        },
+        "description": "Generated from cURL: curl --request PUT \\\n  --url 'https://api.trello.com/1/boards/{id}' \\\n  --header 'Authorization: Bearer <access_token>'"
+      },
+      "response": []
+    },
+    {
+      "name": "Get Board",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "var jsonData = pm.response.json();",
+              "",
+              "",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Your test name\", function () {",
+              "    pm.expect(jsonData.name).to.eql(\"Hassan Elsayed\");",
+              "    pm.expect(jsonData.desc).to.eql(\"I want to become a quality assurance engineer in the future and go to Germany.\");",
+              "",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{token}}"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{trello_apis}}/1/boards/{{boardid}}?key={{key}}&token={{token}}",
+          "host": [
+            "{{trello_apis}}"
+          ],
+          "path": [
+            "1",
+            "boards",
+            "{{boardid}}"
+          ],
+          "query": [
+            {
+              "key": "key",
+              "value": "{{key}}"
+            },
+            {
+              "key": "token",
+              "value": "{{token}}"
+            }
+          ]
+        },
+        "description": "Generated from cURL: curl --request GET \\\n  --url 'https://api.trello.com/1/boards/{id}' \\\n  --header 'Authorization: Bearer <access_token>' \\\n  --header 'Accept: application/json'"
+      },
+      "response": []
+    },
+    {
+      "name": "Update List",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{trello_apis}}/1/lists/{{listid}}?key={{key}}&token={{token}}&name=mylist_one&pos=1",
+          "host": [
+            "{{trello_apis}}"
+          ],
+          "path": [
+            "1",
+            "lists",
+            "{{listid}}"
+          ],
+          "query": [
+            {
+              "key": "key",
+              "value": "{{key}}"
+            },
+            {
+              "key": "token",
+              "value": "{{token}}"
+            },
+            {
+              "key": "name",
+              "value": "mylist_one"
+            },
+            {
+              "key": "pos",
+              "value": "1"
+            }
+          ]
+        },
+        "description": "Generated from cURL: curl --request PUT \\\n  --url 'https://api.trello.com/1/lists/{id}' \\\n  --header 'Authorization: Bearer <access_token>'"
+      },
+      "response": []
+    },
+    {
+      "name": "Get a List",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "var jsonData = pm. response.json();",
+              "",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Your test name\", function () {",
+              "    pm.expect(jsonData.name).to.eql(\"mylist_one\");",
+              "    pm.expect(jsonData.pos).to.eql(1);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{trello_apis}}/1/lists/{{listid}}?key={{key}}&token={{token}}",
+          "host": [
+            "{{trello_apis}}"
+          ],
+          "path": [
+            "1",
+            "lists",
+            "{{listid}}"
+          ],
+          "query": [
+            {
+              "key": "key",
+              "value": "{{key}}"
+            },
+            {
+              "key": "token",
+              "value": "{{token}}"
+            }
+          ]
+        },
+        "description": "Generated from cURL: curl --request GET \\\n  --url 'https://api.trello.com/1/lists/{id}' \\\n  --header 'Authorization: Bearer <access_token>'"
+      },
+      "response": []
+    },
+    {
+      "name": "Update Card",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Content-Type is present\", function () {",
+              "    pm.response.to.have.header(\"Content-Type\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{token}}"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{trello_apis}}/1/cards/{{Cardid}}?key={{key}}&token={{token}}&name=CardOne update&start=2026-12-18T00:00:00.001Z&due=2026-12-20T00:00:00.001Z",
+          "host": [
+            "{{trello_apis}}"
+          ],
+          "path": [
+            "1",
+            "cards",
+            "{{Cardid}}"
+          ],
+          "query": [
+            {
+              "key": "key",
+              "value": "{{key}}"
+            },
+            {
+              "key": "token",
+              "value": "{{token}}"
+            },
+            {
+              "key": "name",
+              "value": "CardOne update"
+            },
+            {
+              "key": "start",
+              "value": "2026-12-18T00:00:00.001Z"
+            },
+            {
+              "key": "due",
+              "value": "2026-12-20T00:00:00.001Z"
+            }
+          ]
+        },
+        "description": "Generated from cURL: curl --request PUT \\\n  --url 'https://api.trello.com/1/cards/{id}' \\\n  --header 'Authorization: Bearer <access_token>' \\\n  --header 'Accept: application/json'"
+      },
+      "response": []
+    },
+    {
+      "name": "Get Card",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "var JsonData = pm.response.json();",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Card details match expected values\", function () {",
+              "    pm.expect(JsonData.start).to.eql(\"2026-12-18T00:00:00.001Z\");",
+              "    pm.expect(JsonData.due).to.eql(\"2026-12-20T00:00:00.001Z\");",
+              "    pm.expect(JsonData.badges.dueComplete).to.be.true;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{token}}"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{trello_apis}}/1/cards/{{Cardid}}?key={{key}}&token={{token}}",
+          "host": [
+            "{{trello_apis}}"
+          ],
+          "path": [
+            "1",
+            "cards",
+            "{{Cardid}}"
+          ],
+          "query": [
+            {
+              "key": "key",
+              "value": "{{key}}"
+            },
+            {
+              "key": "token",
+              "value": "{{token}}"
+            }
+          ]
+        },
+        "description": "Generated from cURL: curl --request GET \\\n  --url 'https://api.trello.com/1/cards/{id}' \\\n  --header 'Authorization: Bearer <access_token>' \\\n  --header 'Accept: application/json'"
+      },
+      "response": []
+    },
+    {
+      "name": "Update Checklist",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "var jsonData = pm.response.json();",
+              "",
+              "// Check status code",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "// Check Board ID matches Collection Variable",
+              "pm.test(\"The idBoard value matches the boardID collection variable\", function () {",
+              "    pm.expect(jsonData.idBoard).to.equal(pm.collectionVariables.get(\"boardid\"));",
+              "});",
+              "",
+              "// Check Card ID matches Collection Variable",
+              "pm.test(\"The idCard value matches the cardID collection variable\", function () {",
+              "    pm.expect(jsonData.idCard).to.equal(pm.collectionVariables.get(\"Cardid\"));",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "apikey",
+          "apikey": [
+            {
+              "key": "key",
+              "value": "{{key}}",
+              "type": "string"
+            },
+            {
+              "key": "value",
+              "value": "{{token}}",
+              "type": "string"
+            },
+            {
+              "key": "in",
+              "value": "query",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{trello_apis}}/1/checklists/{{checklist}}?key={{key}}&token={{token}}&name=NewChecklistOne",
+          "host": [
+            "{{trello_apis}}"
+          ],
+          "path": [
+            "1",
+            "checklists",
+            "{{checklist}}"
+          ],
+          "query": [
+            {
+              "key": "key",
+              "value": "{{key}}"
+            },
+            {
+              "key": "token",
+              "value": "{{token}}"
+            },
+            {
+              "key": "name",
+              "value": "NewChecklistOne"
+            }
+          ]
+        },
+        "description": "Generated from cURL: curl --request PUT \\\n  --url 'https://api.trello.com/1/checklists/{id}' \\\n  --header 'Authorization: Bearer <access_token>'"
+      },
+      "response": []
+    },
+    {
+      "name": "Get Checklist",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "var jsonData = pm.response.json();",
+              "",
+              "// Check status code",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "// Check Board ID matches Collection Variable",
+              "pm.test(\"The idBoard value matches the boardID collection variable\", function () {",
+              "    pm.expect(jsonData.idBoard).to.equal(pm.collectionVariables.get(\"boardid\"));",
+              "});",
+              "",
+              "// Check Card ID matches Collection Variable",
+              "pm.test(\"The idCard value matches the cardID collection variable\", function () {",
+              "    pm.expect(jsonData.idCard).to.equal(pm.collectionVariables.get(\"Cardid\"));",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{trello_apis}}/1/checklists/{{checklist}}?key={{key}}&token={{token}}",
+          "host": [
+            "{{trello_apis}}"
+          ],
+          "path": [
+            "1",
+            "checklists",
+            "{{checklist}}"
+          ],
+          "query": [
+            {
+              "key": "key",
+              "value": "{{key}}"
+            },
+            {
+              "key": "token",
+              "value": "{{token}}"
+            }
+          ]
+        },
+        "description": "Generated from cURL: curl --request GET \\\n  --url 'https://api.trello.com/1/checklists/{id}' \\\n  --header 'Authorization: Bearer <access_token>'"
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Checklist",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{trello_apis}}/1/checklists/{{checklist}}?key={{key}}&token={{token}}",
+          "host": [
+            "{{trello_apis}}"
+          ],
+          "path": [
+            "1",
+            "checklists",
+            "{{checklist}}"
+          ],
+          "query": [
+            {
+              "key": "key",
+              "value": "{{key}}"
+            },
+            {
+              "key": "token",
+              "value": "{{token}}"
+            }
+          ]
+        },
+        "description": "Generated from cURL: curl --request DELETE \\\n  --url 'https://api.trello.com/1/checklists/{id}' \\\n  --header 'Authorization: Bearer <access_token>'"
+      },
+      "response": []
+    },
+    {
+      "name": "Get Checklist",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Checklist is not found \", function () {",
+              "    pm.response.to.have.status(404);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{trello_apis}}/1/checklists/{{checklist}}?key={{key}}&token={{token}}",
+          "host": [
+            "{{trello_apis}}"
+          ],
+          "path": [
+            "1",
+            "checklists",
+            "{{checklist}}"
+          ],
+          "query": [
+            {
+              "key": "key",
+              "value": "{{key}}"
+            },
+            {
+              "key": "token",
+              "value": "{{token}}"
+            }
+          ]
+        },
+        "description": "Generated from cURL: curl --request GET \\\n  --url 'https://api.trello.com/1/checklists/{id}' \\\n  --header 'Authorization: Bearer <access_token>'"
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Card",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{trello_apis}}/1/cards/{{Cardid}}?key={{key}}&token={{token}}",
+          "host": [
+            "{{trello_apis}}"
+          ],
+          "path": [
+            "1",
+            "cards",
+            "{{Cardid}}"
+          ],
+          "query": [
+            {
+              "key": "key",
+              "value": "{{key}}"
+            },
+            {
+              "key": "token",
+              "value": "{{token}}"
+            }
+          ]
+        },
+        "description": "Generated from cURL: curl --request DELETE \\\n  --url 'https://api.trello.com/1/cards/{id}' \\\n  --header 'Authorization: Bearer <access_token>'"
+      },
+      "response": []
+    },
+    {
+      "name": "Get Card",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Card is not found \", function () {",
+              "    pm.response.to.have.status(404);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{token}}"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{trello_apis}}/1/cards/{{Cardid}}?key={{key}}&token={{token}}",
+          "host": [
+            "{{trello_apis}}"
+          ],
+          "path": [
+            "1",
+            "cards",
+            "{{Cardid}}"
+          ],
+          "query": [
+            {
+              "key": "key",
+              "value": "{{key}}"
+            },
+            {
+              "key": "token",
+              "value": "{{token}}"
+            }
+          ]
+        },
+        "description": "Generated from cURL: curl --request GET \\\n  --url 'https://api.trello.com/1/cards/{id}' \\\n  --header 'Authorization: Bearer <access_token>' \\\n  --header 'Accept: application/json'"
+      },
+      "response": []
+    },
+    {
+      "name": "Archive list",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{trello_apis}}/1/lists/{{listid}}/closed?key={{key}}&token={{token}}&value=true",
+          "host": [
+            "{{trello_apis}}"
+          ],
+          "path": [
+            "1",
+            "lists",
+            "{{listid}}",
+            "closed"
+          ],
+          "query": [
+            {
+              "key": "key",
+              "value": "{{key}}"
+            },
+            {
+              "key": "token",
+              "value": "{{token}}"
+            },
+            {
+              "key": "value",
+              "value": "true"
+            }
+          ]
+        },
+        "description": "Generated from cURL: curl --request PUT \\\n  --url 'https://api.trello.com/1/lists/{id}/closed' \\\n  --header 'Authorization: Bearer <access_token>'"
+      },
+      "response": []
+    },
+    {
+      "name": "Get a List",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "var jsonData = pm.response.json();",
+              "",
+              "",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Board is archived\", function () {",
+              "    pm.expect(jsonData.closed).to.eql(true);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{trello_apis}}/1/lists/{{listid}}?key={{key}}&token={{token}}",
+          "host": [
+            "{{trello_apis}}"
+          ],
+          "path": [
+            "1",
+            "lists",
+            "{{listid}}"
+          ],
+          "query": [
+            {
+              "key": "key",
+              "value": "{{key}}"
+            },
+            {
+              "key": "token",
+              "value": "{{token}}"
+            }
+          ]
+        },
+        "description": "Generated from cURL: curl --request GET \\\n  --url 'https://api.trello.com/1/lists/{id}' \\\n  --header 'Authorization: Bearer <access_token>'"
+      },
+      "response": []
+    },
+    {
+      "name": "Unarchive list",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{trello_apis}}/1/lists/{{listid}}/closed?key={{key}}&token={{token}}&value=false",
+          "host": [
+            "{{trello_apis}}"
+          ],
+          "path": [
+            "1",
+            "lists",
+            "{{listid}}",
+            "closed"
+          ],
+          "query": [
+            {
+              "key": "key",
+              "value": "{{key}}"
+            },
+            {
+              "key": "token",
+              "value": "{{token}}"
+            },
+            {
+              "key": "value",
+              "value": "false"
+            }
+          ]
+        },
+        "description": "Generated from cURL: curl --request PUT \\\n  --url 'https://api.trello.com/1/lists/{id}/closed' \\\n  --header 'Authorization: Bearer <access_token>'"
+      },
+      "response": []
+    },
+    {
+      "name": "Get a List",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "var jsonData = pm.response.json();",
+              "",
+              "",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Board is Unarchived \", function () {",
+              "    pm.expect(jsonData.closed).to.eql(false );",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{trello_apis}}/1/lists/{{listid}}?key={{key}}&token={{token}}",
+          "host": [
+            "{{trello_apis}}"
+          ],
+          "path": [
+            "1",
+            "lists",
+            "{{listid}}"
+          ],
+          "query": [
+            {
+              "key": "key",
+              "value": "{{key}}"
+            },
+            {
+              "key": "token",
+              "value": "{{token}}"
+            }
+          ]
+        },
+        "description": "Generated from cURL: curl --request GET \\\n  --url 'https://api.trello.com/1/lists/{id}' \\\n  --header 'Authorization: Bearer <access_token>'"
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Board",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{trello_apis}}/1/boards/{{boardid}}?key={{key}}&token={{token}}",
+          "host": [
+            "{{trello_apis}}"
+          ],
+          "path": [
+            "1",
+            "boards",
+            "{{boardid}}"
+          ],
+          "query": [
+            {
+              "key": "key",
+              "value": "{{key}}"
+            },
+            {
+              "key": "token",
+              "value": "{{token}}"
+            }
+          ]
+        },
+        "description": "Generated from cURL: curl --request DELETE \\\n  --url 'https://api.trello.com/1/boards/{id}' \\\n  --header 'Authorization: Bearer <access_token>'"
+      },
+      "response": []
+    },
+    {
+      "name": "Get Delete a List",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"liss is doesn’t \", function () {",
+              "    pm.response.to.have.status(404);",
+              "});",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{trello_apis}}/1/lists/{{listid}}?key={{key}}&token={{token}}",
+          "host": [
+            "{{trello_apis}}"
+          ],
+          "path": [
+            "1",
+            "lists",
+            "{{listid}}"
+          ],
+          "query": [
+            {
+              "key": "key",
+              "value": "{{key}}"
+            },
+            {
+              "key": "token",
+              "value": "{{token}}"
+            }
+          ]
+        },
+        "description": "Generated from cURL: curl --request GET \\\n  --url 'https://api.trello.com/1/lists/{id}' \\\n  --header 'Authorization: Bearer <access_token>'"
+      },
+      "response": []
+    },
+    {
+      "name": "Get Board",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 404\", function () {",
+              "    pm.response.to.have.status(404);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{token}}",
+            "disabled": true
+          },
+          {
+            "key": "key",
+            "value": "{{key}}"
+          }
+        ],
+        "url": {
+          "raw": "{{trello_apis}}/1/boards/{{boardid}}?key={{key}}&token={{token}}",
+          "host": [
+            "{{trello_apis}}"
+          ],
+          "path": [
+            "1",
+            "boards",
+            "{{boardid}}"
+          ],
+          "query": [
+            {
+              "key": "key",
+              "value": "{{key}}"
+            },
+            {
+              "key": "token",
+              "value": "{{token}}"
+            }
+          ]
+        },
+        "description": "Generated from cURL: curl --request GET \\\n  --url 'https://api.trello.com/1/boards/{id}' \\\n  --header 'Authorization: Bearer <access_token>' \\\n  --header 'Accept: application/json'"
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "exec": [
+          "pm.test(\"Response time is less than 1100ms\", function () {",
+          "    pm.expect(pm.response.responseTime).to.be.below(1100);",
+          "});"
+        ],
+        "type": "text/javascript"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "boardid",
+      "value": ""
+    },
+    {
+      "key": "key",
+      "value": ""
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "listid",
+      "value": ""
+    },
+    {
+      "key": "Cardid",
+      "value": ""
+    },
+    {
+      "key": "checklist",
+      "value": ""
+    }
+  ]
+}
