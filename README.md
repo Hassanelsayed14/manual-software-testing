@@ -43,6 +43,7 @@ I explored each website, found problems, and wrote bug reports with steps, actua
 | # | Project | API | Focus | Deliverable | Status |
 |---|---------|-----|-------|-------------|--------|
 | 1 | [Reqres](api-testing/reqres) | Reqres REST API | CRUD, auth, negative cases, response validation (Postman) | 15 requests, 54 automated tests | ✅ Completed |
+| 2 | [Trello](api-testing/trello) | Trello REST API | Full chained flow: board, list, card, checklist (Postman) | 27 requests, 78 automated tests | ✅ Completed |
 
 ## Tools & Concepts
 
